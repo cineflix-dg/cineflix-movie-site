@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CINEFLIX — Movies & Shows</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="/">CINEFLIX</a>
+  <nav><a href="#home">Home</a><a href="#catalog">Movies</a><a href="#catalog">My List</a></nav>
+  <button class="admin-open" id="adminOpen">Admin</button>
+</header>
+<main id="home">
+  <section class="hero" id="hero">
+    <div class="hero-shade"></div><div class="hero-content">
+      <p class="eyebrow">WELCOME TO CINEFLIX</p><h1>Stories worth<br>staying in for.</h1>
+      <p class="hero-copy">Discover your next favourite movie. Stream titles uploaded by the site administrator.</p>
+      <button class="primary" id="browseBtn">Explore movies</button>
+    </div>
+  </section>
+  <section class="catalog" id="catalog">
+    <div class="section-heading"><div><p class="eyebrow">YOUR NEXT WATCH</p><h2>Popular on Cineflix</h2></div><input id="search" placeholder="Search movies..." aria-label="Search movies"></div>
+    <div class="filters" id="filters"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="Action">Action</button><button class="filter" data-filter="Drama">Drama</button><button class="filter" data-filter="Comedy">Comedy</button><button class="filter" data-filter="Thriller">Thriller</button><button class="filter" data-filter="Animation">Animation</button></div>
+    <div class="movie-grid" id="movieGrid"><p class="empty">Loading movies…</p></div>
+  </section>
+</main>
+<footer>© <span id="yearNow"></span> CINEFLIX · Only stream content you own or are authorized to distribute.</footer>
+
+<div class="modal hidden" id="playerModal"><div class="modal-panel player-panel"><button class="close" data-close="playerModal">×</button><video id="videoPlayer" controls playsinline></video><div class="player-info"><h2 id="playerTitle"></h2><p id="playerMeta"></p><p id="playerDescription"></p></div></div></div>
+
+<div class="modal hidden" id="adminModal"><div class="modal-panel admin-panel"><button class="close" data-close="adminModal">×</button>
+  <div id="loginView"><p class="eyebrow">SITE MANAGEMENT</p><h2>Admin login</h2><form id="loginForm"><label>Admin password<input type="password" id="adminPassword" required></label><button class="primary" type="submit">Sign in</button><p class="form-message" id="loginMessage"></p></form></div>
+  <div id="dashboardView" class="hidden"><div class="dashboard-head"><div><p class="eyebrow">CONTROL ROOM</p><h2>Movie dashboard</h2></div><button class="secondary" id="logoutBtn">Log out</button></div>
+    <form id="uploadForm" class="upload-form">
+      <label>Movie title<input name="title" required maxlength="120" placeholder="Enter movie title"></label>
+      <div class="two-col"><label>Year<input name="year" placeholder="2026"></label><label>Genre<select name="genre"><option>Action</option><option>Drama</option><option>Comedy</option><option>Thriller</option><option>Animation</option><option>Romance</option><option>Documentary</option><option>Other</option></select></label></div>
+      <label>Description<textarea name="description" rows="3" placeholder="Short movie description"></textarea></label>
+      <label>Video file (MP4, WebM or OGG)<input type="file" name="video" accept="video/mp4,video/webm,video/ogg" required></label>
+      <label>Poster image (optional)<input type="file" name="poster" accept="image/jpeg,image/png,image/webp"></label>
+      <button class="primary" type="submit">Upload movie</button><p class="form-message" id="uploadMessage"></p>
+    </form>
+    <h3>Uploaded movies</h3><div id="adminMovieList" class="admin-list"></div>
+  </div>
+</div></div>
+<script src="/app.js"></script>
+</body></html>
